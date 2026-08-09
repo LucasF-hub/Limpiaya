@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LimpiaYa</title>
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+
+<header class="navbar">
+    <a class="logo" href="#">🧹 LimpiaYa</a>
+    <nav>
+        <a href="#buscar">Buscar</a>
+        <a href="#publicar">Publicar</a>
+        <a href="#billetera">Billetera</a>
+        <a href="#pagos">Pagos</a>
+    </nav>
+    <button class="btn" onclick="login()">Ingresar</button>
+</header>
+
+<section class="hero">
+    <h1>Tu casa limpia, sin complicaciones.</h1>
+    <p>Encontrá personas de confianza para limpiar tu casa.</p>
+    <div class="search">
+        <input id="busqueda" placeholder="¿En qué zona necesitás limpieza?">
+        <button class="btn" onclick="buscar()">🔎 Buscar</button>
+    </div>
+</section>
+
+<section class="container" id="buscar">
+    <div class="title">
+        <h2>Personas disponibles</h2>
+        <p>Elegí una persona y reservá el servicio.</p>
+    </div>
+
+    <div class="cards">
+        <article class="card">
+            <div class="profile">
+                <div class="avatar">👩</div>
+                <div>
+                    <h3>María</h3>
+                    <span class="rating">⭐ 4.9 (128)</span>
+                </div>
+            </div>
+            <p>Experiencia en limpieza de casas, departamentos y oficinas.</p>
+            <p class="location">📍 San Miguel de Tucumán</p>
+            <p class="price">Desde $8.000 / hora</p>
+            <button class="btn" onclick="abrirPago('María', 33600)">Solicitar servicio</button>
+        </article>
+
+        <article class="card">
+            <div class="profile">
+                <div class="avatar">👩‍🦰</div>
+                <div>
+                    <h3>Lucía</h3>
+                    <span class="rating">⭐ 4.8 (96)</span>
+                </div>
+            </div>
+            <p>Limpieza general, cocina, baños y organización.</p>
+            <p class="location">📍 Yerba Buena</p>
+            <p class="price">Desde $7.500 / hora</p>
+            <button class="btn" onclick="abrirPago('Lucía', 30000)">Solicitar servicio</button>
+        </article>
+
+        <article class="card">
+            <div class="profile">
+                <div class="avatar">👨</div>
+                <div>
+                    <h3>Juan</h3>
+                    <span class="rating">⭐ 4.7 (74)</span>
+                </div>
+            </div>
+            <p>Limpieza profunda y mantenimiento de hogares.</p>
+            <p class="location">📍 Tafí Viejo</p>
+            <p class="price">Desde $7.000 / hora</p>
+            <button class="btn" onclick="abrirPago('Juan', 28000)">Solicitar servicio</button>
+        </article>
+    </div>
+</section>
+
+<section class="container" id="publicar">
+    <div class="title">
+        <h2>Publicá un trabajo</h2>
+        <p>Decí qué necesitás y encontrá a alguien disponible.</p>
+    </div>
+
+    <div class="form">
+        <div class="form-group">
+            <label for="nombre">Nombre</label>
+            <input id="nombre" placeholder="Ej: Lucas">
+        </div>
+
+        <div class="form-group">
+            <label for="zona">Zona</label>
+            <input id="zona" placeholder="Ej: Yerba Buena">
+        </div>
+
+        <div class="form-group">
+            <label for="servicio">Servicio</label>
+            <select id="servicio">
+                <option>Limpieza general</option>
+                <option>Limpieza profunda</option>
+                <option>Limpieza de cocina</option>
+                <option>Limpieza de baño</option>
+                <option>Limpieza + organización</option>
+            </select>
+        </div>
+
+        <div class="form-group">
+            <label for="horas">Cantidad de horas</label>
+            <input id="horas" type="number" min="1" placeholder="Ej: 4">
+        </div>
+
+        <div class="form-group">
+            <label for="detalles">Detalles</label>
+            <textarea id="detalles" placeholder="Contanos qué necesitás..."></textarea>
+        </div>
+
+        <button class="btn" onclick="publicar()">🧹 Publicar solicitud</button>
+    </div>
+</section>
+
+<section class="container" id="billetera">
+    <div class="title">
+        <h2>💳 Mi Billetera LimpiaYa</h2>
+        <p>Usá tu saldo para pagar servicios rápidamente.</p>
+    </div>
+
+    <div class="wallet">
+        <small>Saldo disponible</small>
+        <div class="balance" id="saldo">$12.500</div>
+        <button class="btn wallet-btn" onclick="cargarSaldo()">＋ Cargar saldo</button>
+    </div>
+
+    <div class="movimientos">
+        <div class="movimiento"><span>🧹 Servicio con María</span><span class="negativo">-$32.000</span></div>
+        <div class="movimiento"><span>💳 Carga desde Mercado Pago</span><span class="positivo">+$20.000</span></div>
+        <div class="movimiento"><span>🧹 Servicio con Lucía</span><span class="negativo">-$28.000</span></div>
+        <div class="movimiento"><span>↩️ Devolución</span><span class="positivo">+$5.000</span></div>
+    </div>
+</section>
+
+<section class="container" id="pagos">
+    <div class="title">
+        <h2>💰 Medios de pago</h2>
+        <p>Elegí cómo querés pagar tus servicios.</p>
+    </div>
+
+    <div class="payment-methods">
+        <div class="payment-option active" onclick="seleccionarPago(this, 'mercadopago')">
+            <span class="payment-icon">💙</span>
+            <strong>Mercado Pago</strong>
+            <p>Pagá con tu cuenta de Mercado Pago o tarjeta.</p>
+        </div>
+
+        <div class="payment-option" onclick="seleccionarPago(this, 'billetera')">
+            <span class="payment-icon">👛</span>
+            <strong>Billetera LimpiaYa</strong>
+            <p>Usá tu saldo disponible dentro de la app.</p>
+        </div>
+
+        <div class="payment-option" onclick="seleccionarPago(this, 'tarjeta')">
+            <span class="payment-icon">💳</span>
+            <strong>Tarjeta de crédito/débito</strong>
+            <p>Visa, Mastercard y otras tarjetas.</p>
+        </div>
+    </div>
+</section>
+
+<div class="modal" id="modalPago">
+    <div class="modal-content">
+        <span class="close" onclick="cerrarPago()">×</span>
+        <h2>💳 Confirmar servicio</h2>
+
+        <p>Profesional:</p>
+        <strong id="profesional">María</strong>
+
+        <div class="total">
+            <p>Total a pagar</p>
+            <strong id="total">$33.600</strong>
+        </div>
+
+        <h3>Elegí el medio de pago</h3>
+
+        <div class="payment-option active" id="modalMP" onclick="medioModal('mp')">
+            💙 <strong>Mercado Pago</strong>
+            <p>Pago protegido mediante Mercado Pago.</p>
+        </div>
+
+        <div class="payment-option" id="modalWallet" onclick="medioModal('wallet')">
+            👛 <strong>Billetera LimpiaYa</strong>
+            <p>Saldo disponible: <strong id="saldoModal">$12.500</strong></p>
+        </div>
+
+        <button class="btn full" onclick="confirmarPago()">Pagar y reservar</button>
+    </div>
+</div>
+
+<footer>
+    <h2>🧹 LimpiaYa</h2>
+    <p>Tu casa limpia, sin complicaciones.</p>
+    <p>Pagos seguros • Mercado Pago • Billetera LimpiaYa</p>
+    <p>© 2026 LimpiaYa</p>
+</footer>
+
+<script src="js/app.js"></script>
+</body>
+</html>
